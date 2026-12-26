@@ -1,13 +1,14 @@
 name: 非敏感需求概述
-description: 只收文件大致规模、匹配字段名称和对比目标；禁止表格、真实数据或支付凭据。
-title: "[需求概述] CSV 双表核对"
+description: 询问 CSV 双表核对或资料整理。只写大致规模和目标，不要上传原文、表格或支付凭据。
+title: "[需求概述] "
 body:
   - type: markdown
     attributes:
       value: |
         ## 这是公开 Issue，所有人都可能看到
         **不得上传真实表格、数据行、实际编号、个人信息、联系方式、客户身份、商业机密、账号秘密、支付账号或支付凭据。不要在这里付款。**
-        只填大致规模、字段名称及对比目标。先确认范围和交付安排，付款渠道另行确认；真实文件的交付方式尚未建立。
+        标题请写「双表核对」或「资料整理」，可附已公开的任务代号。请勿粘贴原文、上传附件或提供文件链接。
+        先确认范围和交付安排，付款渠道另行确认。这里不接收真实文件。
         表单不能自动拦截所有敏感内容，请提交前自行检查。
   - type: checkboxes
     id: privacy_confirmation
@@ -19,24 +20,24 @@ body:
   - type: input
     id: approximate_size
     attributes:
-      label: 两份文件的大致规模
-      description: 仅写约多少行、多少列、每份多大及编码；不要填真实数据。
-      placeholder: 例如：每份约300行、12列、100KB，UTF-8 CSV
+      label: 资料类型与大致规模
+      description: 双表核对请估算每份的行列数、大小及编码。资料整理请估算条数及每条字数。
+      placeholder: 例如两份 CSV 各约 300 行、12 列、100 KB、UTF-8，或约 50 条短文，每条约 100 字
     validations:
       required: true
   - type: input
     id: matching_fields
     attributes:
-      label: 拟匹配的字段名称
-      description: 只填两表字段名称，不要填写真实编号、字段值或客户身份。
-      placeholder: 例如：旧表“编号”对应新表“编号”
+      label: 匹配字段或整理规则（选填）
+      description: 只写通用字段名称或规则概要。无需匹配、尚未确定或不便公开时可留空。
+      placeholder: 例如两表按编号匹配，或每条短文只选一个类别
     validations:
-      required: true
+      required: false
   - type: input
     id: comparison_goal
     attributes:
-      label: 对比列与目标概述
-      description: 仅概述想比较哪些列、识别哪些变化，不要粘贴表格内容。
-      placeholder: 例如：比较名称、数量、状态，列出新增/缺失/文本值变化
+      label: 处理目标与验收要求
+      description: 说明想核对哪些列、找出哪些变化，或资料整理后需要哪些结果。不要填写原文或实际字段值。
+      placeholder: 例如单列核对数量并列出差异，或按主题分类并单列待确认项
     validations:
       required: true
